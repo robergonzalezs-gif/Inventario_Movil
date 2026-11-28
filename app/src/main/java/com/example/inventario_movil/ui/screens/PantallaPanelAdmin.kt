@@ -128,7 +128,7 @@ fun PantallaPanelAdmin(
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
                             )
                             Text(
-                                text = "ms-inventario (:8080) • ms-usuarios (:8081) • MySQL",
+                                text = "Railway Cloud • ms-inventario • ms-usuarios • MySQL",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

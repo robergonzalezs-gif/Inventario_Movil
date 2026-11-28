@@ -31,7 +31,7 @@ interface UsuariosApiService {
     suspend fun eliminarUsuario(@Path("id") id: String): Response<Void>
 
     companion object {
-        // 10.0.2.2 en el emulador Android apunta al localhost del equipo host (ms-usuarios:8081)
-        const val BASE_URL = "http://10.0.2.2:8081/api/v1/"
+        // Microservicio Spring Boot + MySQL de Usuarios desplegado en Railway Cloud (HTTPS)
+        const val BASE_URL = "https://ms-usuarios-production-0397ba84.up.railway.app/api/v1/"
     }
 }

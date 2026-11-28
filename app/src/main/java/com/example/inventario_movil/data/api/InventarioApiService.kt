@@ -48,7 +48,7 @@ interface InventarioApiService {
     suspend fun registrarMovimiento(@Body movimiento: MovimientoInventario): Response<MovimientoInventario>
 
     companion object {
-        // 10.0.2.2 en el emulador Android apunta al localhost del equipo host (ms-inventario:8080)
-        const val BASE_URL = "http://10.0.2.2:8080/api/v1/"
+        // Microservicio Spring Boot + MySQL desplegado en Railway Cloud (HTTPS)
+        const val BASE_URL = "https://inventariomovil-production.up.railway.app/api/v1/"
     }
 }

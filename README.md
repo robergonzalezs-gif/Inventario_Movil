@@ -9,8 +9,16 @@ Aplicación móvil Android (Jetpack Compose + MVVM + Retrofit) integrada con **m
    - **Arquitectura**: MVVM con `StateFlow`, `RepositorioInventario` y clientes Retrofit desacoplados.
    - **API Externa (CLP)**: Consume `https://mindicador.cl/api` para mostrar **UF** y **UTM** en pesos chilenos (CLP) y calcular equivalencias de inventario sin interferir con los microservicios propios.
 2. **Backend de Microservicios (`backend/`)**:
-   - **`ms-inventario` (Puerto `8080`, BD MySQL `inventario_db`)**: CRUD completo de Productos (`GET/POST/PUT/DELETE /api/v1/productos`), Categorías (`/api/v1/categorias`) y Movimientos (`/api/v1/movimientos` con actualización transaccional de stock).
-   - **`ms-usuarios` (Puerto `8081`, BD MySQL `usuarios_db`)**: Autenticación (`POST /api/v1/auth/login`) y gestión de usuarios (`/api/v1/usuarios`).
+   - **`ms-inventario` (MySQL `inventario_db`)**: CRUD completo de Productos (`GET/POST/PUT/DELETE /api/v1/productos`), Categorías (`/api/v1/categorias`) y Movimientos (`/api/v1/movimientos` con actualización transaccional de stock).
+     - **Despliegue Cloud (Railway HTTPS)**: `https://inventariomovil-production.up.railway.app/api/v1/`
+   - **`ms-usuarios` (MySQL `usuarios_db`)**: Autenticación (`POST /api/v1/auth/login`) y gestión de usuarios (`/api/v1/usuarios`).
+     - **Despliegue Cloud (Railway HTTPS)**: `https://ms-usuarios-production-0397ba84.up.railway.app/api/v1/`
+
+## Firma Digital y Generación de APK Release
+
+1. El keystore de firma se ubica en `app/inventario-release.jks` (alias `inventario_key`).
+2. Copiar `keystore.properties.example` como `keystore.properties` con las contraseñas del keystore.
+3. Generar el APK firmado desde Android Studio (**Build → Generate Signed App Bundle / APK... → APK → release**) o mediante `./gradlew assembleRelease`.
 
 ## Cómo Ejecutar el Backend (Spring Boot + MySQL)
 
